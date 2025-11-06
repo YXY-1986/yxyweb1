@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D场景与VR作品 | 作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#0ea5e9',
+                        dark: '#0f172a',
+                        light: '#f1f5f9'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .hover-lift {
+                @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+            }
+            .screenshot-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-dark">
+    <!-- 导航栏 -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="text-2xl font-bold text-primary flex items-center">
+                    <span class="fa fa-cube mr-2"></span>
+                    <span>3D场景作品集</span>
+                </a>
+                
+                <!-- 导航链接 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#works" class="text-gray-700 hover:text-primary transition-colors">作品展示</a>
+                    <a href="#skills" class="text-gray-700 hover:text-primary transition-colors">专业技能</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">联系我</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+                    <span class="fa fa-bars text-xl"></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 space-y-2">
+                <a href="#works" class="block py-2 px-3 hover:bg-gray-100 rounded transition-colors">作品展示</a>
+                <a href="#skills" class="block py-2 px-3 hover:bg-gray-100 rounded transition-colors">专业技能</a>
+                <a href="#contact" class="block py-2 px-3 hover:bg-gray-100 rounded transition-colors">联系我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-32 bg-gradient-to-b from-light to-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight mb-6">
+                    UE场景设计 & <span class="text-primary">Unity VR开发</span>
+                </h1>
+                <p class="text-gray-600 text-lg mb-8">
+                    专注于高品质3D场景构建与沉浸式交互体验设计，擅长将创意构想转化为逼真的虚拟环境
+                </p>
+                <a href="#works" class="inline-flex items-center px-6 py-3 bg-primary text-white rounded-lg shadow-md hover:shadow-lg hover:bg-primary/90 transition-all">
+                    浏览作品 <span class="fa fa-arrow-right ml-2"></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示区域 -->
+    <section id="works" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">我的作品</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">包含4个UE场景作品与1个Unity VR游戏场景及交互设计，每个作品均配有演示视频与截图</p>
+            </div>
+            
+            <!-- 作品筛选 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-16">
+                <button class="filter-btn active px-5 py-2 rounded-full bg-primary text-white" data-filter="all">全部作品</button>
+                <button class="filter-btn px-5 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors" data-filter="ue">UE场景</button>
+                <button class="filter-btn px-5 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors" data-filter="vr">Unity VR</button>
+            </div>
+            
+            <!-- 作品列表 -->
+            <div class="space-y-24">
+                <!-- UE作品1 -->
+                <div class="work-item" data-category="ue">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-2">UE科幻城市场景</h3>
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full mb-4">UE场景作品</span>
+                    </div>
+                    
+                    <!-- 视频区域 -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-xl mb-8">
+    <div class="aspect-video relative">
+        <iframe 
+            src="https://player.bilibili.com/player.html?isOutside=true&aid=114198617005325&bvid=BV1GXXBYiEsm&cid=28982575412&p=1" 
+            scrolling="no" 
+            border="0" 
+            frameborder="no" 
+            framespacing="0" 
+            allowfullscreen="true"
+            class="w-full h-full"
+        ></iframe>
+    </div>
+</div>
+                    
+                    <!-- 截图网格 -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-3">场景截图</h4>
+                        <div class="screenshot-grid">
+                            <img src="https://picsum.photos/seed/ue1-1/400/300" alt="科幻城市截图1" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue1-2/400/300" alt="科幻城市截图2" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue1-3/400/300" alt="科幻城市截图3" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue1-4/400/300" alt="科幻城市截图4" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                        </div>
+                    </div>
+                    
+                    <!-- 作品描述 -->
+                    <div class="bg-light p-6 rounded-xl">
+                        <p class="text-gray-700">
+                            一个未来主义风格的城市场景，包含动态光影效果、天气系统和交互式元素。使用UE的Niagara粒子系统创建了飞行器尾迹和环境特效，通过Lumen实现了全局光照，打造出逼真的科幻氛围。场景中包含超过50个自定义模型和材质，优化了LOD和光照贴图以保证性能。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- UE作品2 -->
+                <div class="work-item" data-category="ue">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-2">UE自然景观场景</h3>
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full mb-4">UE场景作品</span>
+                    </div>
+                    
+                    <!-- 视频区域 -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-xl mb-8">
+                        <div class="aspect-w-16 aspect-h-9 relative">
+                            <video controls class="w-full h-full object-cover" poster="https://picsum.photos/seed/ue2/1200/675">
+                                <source src="#" type="video/mp4">
+                                您的浏览器不支持视频播放
+                            </video>
+                        </div>
+                    </div>
+                    
+                    <!-- 截图网格 -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-3">场景截图</h4>
+                        <div class="screenshot-grid">
+                            <img src="https://picsum.photos/seed/ue2-1/400/300" alt="自然景观截图1" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue2-2/400/300" alt="自然景观截图2" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue2-3/400/300" alt="自然景观截图3" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                        </div>
+                    </div>
+                    
+                    <!-- 作品描述 -->
+                    <div class="bg-light p-6 rounded-xl">
+                        <p class="text-gray-700">
+                            一个沉浸式自然景观场景，包含山脉、森林、湖泊和动态天空系统。使用UE的Landscape工具创建了地形，并通过植被工具实现了自然分布的植物群。场景中加入了昼夜循环和季节变化效果，配合环境音效增强沉浸感。特别优化了水材质和反射效果，达到接近照片级的视觉质量。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- UE作品3 -->
+                <div class="work-item" data-category="ue">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-2">UE历史建筑场景</h3>
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full mb-4">UE场景作品</span>
+                    </div>
+                    
+                    <!-- 视频区域 -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-xl mb-8">
+                        <div class="aspect-w-16 aspect-h-9 relative">
+                            <video controls class="w-full h-full object-cover" poster="https://picsum.photos/seed/ue3/1200/675">
+                                <source src="#" type="video/mp4">
+                                您的浏览器不支持视频播放
+                            </video>
+                        </div>
+                    </div>
+                    
+                    <!-- 截图网格 -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-3">场景截图</h4>
+                        <div class="screenshot-grid">
+                            <img src="https://picsum.photos/seed/ue3-1/400/300" alt="历史建筑截图1" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue3-2/400/300" alt="历史建筑截图2" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue3-3/400/300" alt="历史建筑截图3" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue3-4/400/300" alt="历史建筑截图4" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                        </div>
+                    </div>
+                    
+                    <!-- 作品描述 -->
+                    <div class="bg-light p-6 rounded-xl">
+                        <p class="text-gray-700">
+                            基于历史资料复原的古代建筑场景，重点还原了建筑细节和材质表现。使用Substance Painter制作了高精度材质，结合UE的光线追踪技术实现了真实的光影效果。场景中包含可交互的展品和信息点，支持第一人称漫游，适合作为虚拟博物馆或教育应用使用。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- UE作品4 -->
+                <div class="work-item" data-category="ue">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-2">UE工业厂房场景</h3>
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full mb-4">UE场景作品</span>
+                    </div>
+                    
+                    <!-- 视频区域 -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-xl mb-8">
+                        <div class="aspect-w-16 aspect-h-9 relative">
+                            <video controls class="w-full h-full object-cover" poster="https://picsum.photos/seed/ue4/1200/675">
+                                <source src="#" type="video/mp4">
+                                您的浏览器不支持视频播放
+                            </video>
+                        </div>
+                    </div>
+                    
+                    <!-- 截图网格 -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-3">场景截图</h4>
+                        <div class="screenshot-grid">
+                            <img src="https://picsum.photos/seed/ue4-1/400/300" alt="工业厂房截图1" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue4-2/400/300" alt="工业厂房截图2" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/ue4-3/400/300" alt="工业厂房截图3" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                        </div>
+                    </div>
+                    
+                    <!-- 作品描述 -->
+                    <div class="bg-light p-6 rounded-xl">
+                        <p class="text-gray-700">
+                            一个高度写实的工业厂房场景，包含各种机械装置和生产流水线。场景中实现了多种动态效果，如机器运转动画、蒸汽效果和粒子系统。通过蓝图系统实现了简单的交互逻辑，可控制部分设备的运行状态。该场景可用于虚拟培训、设备展示或游戏环境。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Unity VR作品 -->
+                <div class="work-item" data-category="vr">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Unity VR冒险游戏场景与交互</h3>
+                        <span class="inline-block px-3 py-1 bg-purple-100 text-purple-700 text-sm rounded-full mb-4">Unity VR作品</span>
+                    </div>
+                    
+                    <!-- 视频区域 -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-xl mb-8">
+                        <div class="aspect-w-16 aspect-h-9 relative">
+                            <video controls class="w-full h-full object-cover" poster="https://picsum.photos/seed/vr1/1200/675">
+                                <source src="#" type="video/mp4">
+                                您的浏览器不支持视频播放
+                            </video>
+                        </div>
+                    </div>
+                    
+                    <!-- 截图网格 -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-3">场景与交互截图</h4>
+                        <div class="screenshot-grid">
+                            <img src="https://picsum.photos/seed/vr1-1/400/300" alt="VR游戏截图1" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/vr1-2/400/300" alt="VR游戏截图2" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/vr1-3/400/300" alt="VR游戏截图3" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/vr1-4/400/300" alt="VR游戏截图4" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                            <img src="https://picsum.photos/seed/vr1-5/400/300" alt="VR游戏截图5" class="rounded-lg shadow hover-lift object-cover w-full h-40">
+                        </div>
+                    </div>
+                    
+                    <!-- 作品描述 -->
+                    <div class="bg-light p-6 rounded-xl">
+                        <p class="text-gray-700">
+                            一个基于Unity开发的VR冒险游戏场景，支持Oculus和HTC Vive设备。场景包含多个互动区域和谜题设计，玩家可以通过手势识别进行物体抓取、操作开关和使用道具。实现了沉浸式移动方式和物理交互系统，结合空间音频增强代入感。游戏包含完整的任务系统和进度保存功能，优化了VR性能以保证流畅体验。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能展示区域 -->
+    <section id="skills" class="py-20 bg-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">专业技能</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">多年3D场景设计与VR开发经验，掌握多种专业工具和技术</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- 工具技能 -->
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="fa fa-wrench text-primary mr-2"></span> 专业工具
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center">
+                            <span class="w-32 font-medium">Unreal Engine</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                            <span class="ml-3 text-gray-600">90%</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-32 font-medium">Unity</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                            <span class="ml-3 text-gray-600">85%</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-32 font-medium">Blender</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                            <span class="ml-3 text-gray-600">80%</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-32 font-medium">Substance</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                            <span class="ml-3 text-gray-600">75%</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-32 font-medium">Maya</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                            <span class="ml-3 text-gray-600">70%</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 技术能力 -->
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="fa fa-code text-primary mr-2"></span> 技术能力
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-light p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">场景设计</h4>
+                            <p class="text-gray-600 text-sm">光照系统、材质编辑、地形创建、优化工作流</p>
+                        </div>
+                        <div class="bg-light p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">VR开发</h4>
+                            <p class="text-gray-600 text-sm">交互设计、手势识别、VR性能优化、沉浸体验</p>
+                        </div>
+                        <div class="bg-light p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">蓝图/脚本</h4>
+                            <p class="text-gray-600 text-sm">UE蓝图、C#脚本、逻辑控制、事件系统</p>
+                        </div>
+                        <div class="bg-light p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">特效制作</h4>
+                            <p class="text-gray-600 text-sm">粒子系统、 Niagara、后期处理、动态效果</p>
+                        </div>
+                        <div class="bg-light p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">物理系统</h4>
+                            <p class="text-gray-600 text-sm">碰撞检测、刚体模拟、布料效果、交互反馈</p>
+                        </div>
+                        <div class="bg-light p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">性能优化</h4>
+                            <p class="text-gray-600 text-sm">LOD系统、光照烘焙、资源压缩、代码优化</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系区域 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">联系我</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">对我的作品感兴趣或有合作意向？请随时联系我</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-light p-8 rounded-xl shadow-md">
+                    <form>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2">姓名</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="您的姓名">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">邮箱</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="您的邮箱地址">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 mb-2">主题</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="消息主题">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 mb-2">留言</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors resize-none" placeholder="请输入您的留言内容"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-primary text-white rounded-lg shadow-md hover:shadow-lg hover:bg-primary/90 transition-all">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-8 mt-12">
+                    <div class="flex items-center">
+                        <span class="fa fa-envelope text-primary text-xl mr-3"></span>
+                        <span>contact@example.com</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="fa fa-phone text-primary text-xl mr-3"></span>
+                        <span>+86 123 4567 8910</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="fa fa-map-marker text-primary text-xl mr-3"></span>
+                        <span>北京市朝阳区创意园区</span>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <h3 class="text-lg font-semibold mb-4">关注我的作品</h3>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                            <span class="fa fa-artstation"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                            <span class="fa fa-youtube-play"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                            <span class="fa fa-github"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                            <span class="fa fa-linkedin"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-10 bg-dark text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold flex items-center">
+                        <span class="fa fa-cube mr-2"></span>
+                        <span>3D场景作品集</span>
+                    </a>
+                    <p class="text-gray-400 mt-2">UE场景设计与Unity VR开发</p>
+                </div>
+                
+                <div class="text-gray-400 text-center md:text-right">
+                    <p>&copy; 2023 3D场景作品集. 保留所有权利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-primary text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all z-50">
+        <span class="fa fa-arrow-up"></span>
+    </button>
+
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 导航栏滚动效果
+        const navbar = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单
+                mobileMenu.classList.add('hidden');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 作品筛选功能
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const workItems = document.querySelectorAll('.work-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 更新按钮样式
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-primary', 'text-white');
+                    btn.classList.add('bg-gray-200');
+                });
+                
+                button.classList.add('active', 'bg-primary', 'text-white');
+                button.classList.remove('bg-gray-200');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                // 筛选作品并添加动画
+                workItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        
+                        // 触发重绘后应用动画
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        
+                        // 动画结束后隐藏
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
